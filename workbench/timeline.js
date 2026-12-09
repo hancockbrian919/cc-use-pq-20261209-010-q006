@@ -4,7 +4,7 @@ function bounded(index, low, high) {
   return Math.max(low, Math.min(high, index));
 }
 
-function draw(canvas, rows, selected, windowStart, windowEnd) {
+function draw(canvas, rows, selected, windowStart, windowEnd, overlay) {
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
   if (!width || !height) return;
@@ -18,7 +18,7 @@ function draw(canvas, rows, selected, windowStart, windowEnd) {
   const step = horizontal / (rows.length - 1);
   const x = slot => 16 + slot * step;
   const maximum = Math.max(...rows.map(item => item.baseline));
-  const maxRate = Math.max(...rows.map(item => item.rate), 1);
+  const maxRate = Math.max(...rows.map(item => item.rate), ...Object.values(overlay?.rates ?? {}), 1);
   const y = value => 18 + (1 - value / maximum) * vertical;
   ctx.fillStyle = '#edf4f8';
   ctx.fillRect(0, 0, width, height);
@@ -29,6 +29,24 @@ function draw(canvas, rows, selected, windowStart, windowEnd) {
     const bar = row.rate / maxRate * vertical * .5;
     ctx.fillStyle = '#b28956';
     ctx.fillRect(x(row.quarter), height - 23 - bar, Math.max(step, 1), bar);
+  }
+  if (overlay?.rates) {
+    for (const [slotText, newRate] of Object.entries(overlay.rates)) {
+      const slot = Number(slotText);
+      const bar = newRate / maxRate * vertical * .5;
+      const barWidth = Math.max(step * .55, 1);
+      ctx.fillStyle = '#0f7b6c';
+      ctx.fillRect(x(slot) + (step - barWidth) / 2, height - 23 - bar, barWidth, bar);
+    }
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = '#0f7b6c';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(x(overlay.cut), 0);
+    ctx.lineTo(x(overlay.cut), height - 19);
+    ctx.stroke();
+    ctx.restore();
   }
   ctx.beginPath();
   ctx.strokeStyle = '#165572';
@@ -47,12 +65,12 @@ function draw(canvas, rows, selected, windowStart, windowEnd) {
   ctx.fillText('24:00', width - 42, height - 6);
 }
 
-function interaction(canvas, rows, start, end, range, display) {
+function interaction(canvas, rows, start, end, range, display, overlay) {
   const clamp = value => bounded(value, 0, rows.length - 1);
   function change(value) {
     const selected = clamp(value);
     range.value = String(selected);
-    draw(canvas, rows, selected, start, end);
+    draw(canvas, rows, selected, start, end, overlay);
     display(selected);
   }
   const resize = new ResizeObserver(() => change(Number(range.value)));
@@ -68,8 +86,8 @@ function interaction(canvas, rows, start, end, range, display) {
 }
 
 export async function render({ read, notice }) {
-  const { series, start, end, reports, id } = await read('timeline');
-  const caption = paragraph('蓝线为合成负荷，棕色为邀约费率，阴影为可办理时段。');
+  const { series, start, end, reports, id, reprice } = await read('timeline');
+  const caption = paragraph('蓝线为合成负荷，棕色为邀约原费率，绿色为改价新费率，阴影为可办理时段，绿虚线为改价起点。');
   const canvas = el('canvas', { 'aria-hidden': 'true' });
   const slider = field('曲线时点', 'slot', { type: 'range', min: 0, max: series.length - 1, value: start });
   const position = el('output', { 'aria-live': 'polite', 'data-chart': id });
@@ -79,8 +97,12 @@ export async function render({ read, notice }) {
   function display(index) {
     const item = series[index];
     const inWindow = index >= start && index < end;
-    position.textContent = time(index) + ' · 基线 ' + number(item.baseline, ' kW') +
-      ' · ' + (inWindow ? item.rate + ' 分/kWh' : '邀约之外');
+    const newRate = reprice?.rates?.[index];
+    let rateText;
+    if (!inWindow) rateText = '邀约之外';
+    else if (newRate != null) rateText = '旧价 ' + item.rate + ' 分 → 新价 ' + newRate + ' 分/kWh';
+    else rateText = item.rate + ' 分/kWh';
+    position.textContent = time(index) + ' · 基线 ' + number(item.baseline, ' kW') + ' · ' + rateText;
     position.dataset.selected = String(index);
     const rows = reports.flatMap(station => station.rows.filter(reading => reading.slot === index).map(reading => [
       notice.plants[station.site].title,
@@ -93,7 +115,14 @@ export async function render({ read, notice }) {
       paragraph(inWindow ? '该时段尚无正式调度。' : '此时点不属于当前邀约。'));
   }
 
-  const rows = series.map(row => [time(row.quarter), number(row.baseline, ' kW'), row.rate || '—']);
+  const tableRows = series.map(row => [
+    time(row.quarter), number(row.baseline, ' kW'), row.rate || '—',
+    reprice?.rates?.[row.quarter] != null ? reprice.rates[row.quarter] : '—',
+  ]);
+  const dataTable = reprice
+    ? table(['时点', '基线', '原费率（分/kWh）', '改价新价'], tableRows, '日内数据')
+    : table(['时点', '基线', '费率（分/kWh）'], series.map(row =>
+        [time(row.quarter), number(row.baseline, ' kW'), row.rate || '—']), '日内数据');
   display(start);
   const jump = button('回到邀约起点', () => {
     range.value = String(start);
@@ -105,8 +134,8 @@ export async function render({ read, notice }) {
       el('figure', {}, canvas, el('figcaption', {}, caption)),
       el('div', { class: 'trace-controls' }, slider, position, jump),
       evidence,
-      disclosure('日内数据表', table(['时点', '基线', '费率（分/kWh）'], rows, '日内数据')),
+      disclosure('日内数据表', dataTable),
     ],
-    connect: () => interaction(canvas, series, start, end, range, display),
+    connect: () => interaction(canvas, series, start, end, range, display, reprice),
   };
 }

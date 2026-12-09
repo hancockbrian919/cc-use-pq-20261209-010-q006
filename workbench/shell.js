@@ -4,6 +4,7 @@ import { el, paragraph, time } from './elements.js';
 
 const tabs = {
   plan: () => import('./planning.js'),
+  reprice: () => import('./reprice.js'),
   meter: () => import('./measure.js'),
   bill: () => import('./review.js'),
   trace: () => import('./timeline.js'),
@@ -58,8 +59,10 @@ function describe(notice, progress) {
   const states = [
     progress.draft ? '草案 ' + progress.draft : '尚未保存草案',
     progress.dispatch ? '已发出调度 ' + progress.dispatch : null,
+    progress.reprice ? '分段改价单 #' + progress.reprice.number + ' · 站点确认 ' +
+      progress.reprice.confirmed + '/' + progress.reprice.stations : null,
     progress.number ? '最新结算第 ' + progress.number + ' 版' : null,
-    progress.changed ? '有新计量待复核' : null,
+    progress.changed ? '有新计量或改价依据待复核' : null,
   ].filter(Boolean);
   heading.replaceChildren(
     el('h2', { 'data-id': notice.id }, notice.title),
@@ -110,7 +113,10 @@ async function refresh() {
     if (!current()) return;
     describe(payload.notice, payload.progress);
     if (!view) return;
-    const rendered = await view.render({ ...payload, read, write, report, probe });
+    const rendered = await view.render({
+      ...payload, read, write, report, probe,
+      go: tab => navigate(selected, tab),
+    });
     if (!current()) return;
     panel.replaceChildren(...rendered.content);
     if (rendered.connect) dispose = rendered.connect();

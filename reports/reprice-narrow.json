@@ -1,0 +1,876 @@
+{
+  "generatedAt": "2026-12-09T20:20:08.917Z",
+  "condition": {
+    "viewport": "390x844",
+    "network": "45 ms 额外延迟，下行 220000 B/s，上行 110000 B/s",
+    "cpuThrottlingRate": 3,
+    "cacheDisabled": true,
+    "chromium": "141.0.7390.37"
+  },
+  "budget": {
+    "limitKiB": 13,
+    "limitBytes": 13312,
+    "scriptBodyBytesToCapacity": 12928,
+    "scriptBodyKiB": 12.625,
+    "headroomBytes": 384,
+    "pass": true,
+    "scriptRows": [
+      {
+        "path": "/chunks/shell-d68f5d85.js",
+        "bytes": 9741
+      },
+      {
+        "path": "/chunks/planning-e005075d.js",
+        "bytes": 3187
+      }
+    ]
+  },
+  "normalCheck": {
+    "observed": {
+      "kind": "check",
+      "ok": true,
+      "scriptBytesToCapacity": 12928,
+      "scriptRows": [
+        {
+          "path": "/chunks/shell-d68f5d85.js",
+          "bytes": 9741
+        },
+        {
+          "path": "/chunks/planning-e005075d.js",
+          "bytes": 3187
+        }
+      ],
+      "evaluateStatus": 200,
+      "feasibleText": "所有时段达到目标",
+      "calls": [
+        {
+          "method": "GET",
+          "path": "/api/case",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/notices",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/capacity",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/evaluate",
+          "status": 200
+        }
+      ]
+    },
+    "scriptResources": [
+      {
+        "path": "/chunks/shell-d68f5d85.js",
+        "query": "",
+        "bodyBytes": 9741,
+        "transferredBytes": 10041,
+        "startMs": 70.1,
+        "finishMs": 189,
+        "durationMs": 118.9
+      },
+      {
+        "path": "/chunks/planning-e005075d.js",
+        "query": "",
+        "bodyBytes": 3187,
+        "transferredBytes": 3487,
+        "startMs": 343.9,
+        "finishMs": 433.6,
+        "durationMs": 89.7
+      }
+    ],
+    "apiRequests": [
+      {
+        "path": "/api/case",
+        "query": "?id=LX-017",
+        "bodyBytes": 577,
+        "transferredBytes": 877,
+        "startMs": 193.9,
+        "finishMs": 250.1,
+        "durationMs": 56.2
+      },
+      {
+        "path": "/api/notices",
+        "query": "?offset=0&limit=12",
+        "bodyBytes": 1676,
+        "transferredBytes": 1976,
+        "startMs": 194.4,
+        "finishMs": 263.5,
+        "durationMs": 69.1
+      },
+      {
+        "path": "/api/case",
+        "query": "?id=LX-017",
+        "bodyBytes": 577,
+        "transferredBytes": 877,
+        "startMs": 343.8,
+        "finishMs": 400.3,
+        "durationMs": 56.5
+      },
+      {
+        "path": "/api/notices",
+        "query": "?offset=0&limit=12",
+        "bodyBytes": 1676,
+        "transferredBytes": 1976,
+        "startMs": 344.5,
+        "finishMs": 427.2,
+        "durationMs": 82.7
+      },
+      {
+        "path": "/api/capacity",
+        "query": "?id=LX-017",
+        "bodyBytes": 1180,
+        "transferredBytes": 1480,
+        "startMs": 435.6,
+        "finishMs": 488.6,
+        "durationMs": 53
+      },
+      {
+        "path": "/api/evaluate",
+        "query": "?id=LX-017",
+        "bodyBytes": 599,
+        "transferredBytes": 899,
+        "startMs": 593.7,
+        "finishMs": 645.5,
+        "durationMs": 51.8
+      }
+    ],
+    "marks": [
+      [
+        "notice:ready",
+        252.40000000596046
+      ],
+      [
+        "notice:ready",
+        434.90000000596046
+      ],
+      [
+        "plan:ready",
+        503.90000000596046
+      ]
+    ],
+    "counters": {
+      "LayoutDuration": 0.044212,
+      "ScriptDuration": 0.008872,
+      "TaskDuration": 0.163421,
+      "JSHeapUsedSize": 2672824
+    }
+  },
+  "repriceProcessing": {
+    "observed": {
+      "kind": "reprice",
+      "ok": true,
+      "gapText": "后半段缺口：3 个时段合计 180 kW —— 13:00 目标 180、有效承诺 120、缺 60；13:15 目标 180、有效承诺 120、缺 60；13:30 目标 180、有效承诺 120、缺 60。不同意站点解除的后段不再计入覆盖。",
+      "basisText": "分段口径：旧价 9 行 · 新价 6 行（东湾站 · 周敏、南区轧制站 · 陈岚 接受） · 解除 3 行（西岸运转站 · 李航 不同意）",
+      "currentNet": 25716,
+      "oldHead": "结算第 1 版 · 73.53 元 · 示例正式结算",
+      "newHead": "结算第 2 版 · 64.29 元 · 分段改价并逐站确认后的真实回执复核",
+      "oldOnlyOldPrice": true,
+      "compareSnippet": "站点\t原凭据\t对照凭据\t当前净额\n东湾整流站\tM-1-EAST\tM-1-EAST\t26.61 元\n南区轧制站\tM-1-ROLL\tM-1-ROLL\t26.61 元\n西岸运转站\tM-1-WEST\tM-1-WEST\t11.07 元",
+      "calls": [
+        {
+          "method": "GET",
+          "path": "/api/case",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/notices",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/reprice",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/reprice",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/case",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/notices",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/reprice",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/ack",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/case",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/notices",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/reprice",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/consent",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/case",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/notices",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/reprice",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/consent",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/case",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/notices",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/reprice",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/consent",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/case",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/notices",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/reprice",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/case",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/notices",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/timeline",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/case",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/notices",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/reprice",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/case",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/notices",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/settlement",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/api/settle",
+          "status": 201
+        },
+        {
+          "method": "GET",
+          "path": "/api/case",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/notices",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/settlement",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/statement",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/statement",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/compare",
+          "status": 200
+        }
+      ]
+    },
+    "scriptResources": [
+      {
+        "path": "/chunks/shell-d68f5d85.js",
+        "query": "",
+        "bodyBytes": 9741,
+        "transferredBytes": 10041,
+        "startMs": 61.7,
+        "finishMs": 181.8,
+        "durationMs": 120.1
+      },
+      {
+        "path": "/chunks/reprice-87420080.js",
+        "query": "",
+        "bodyBytes": 13760,
+        "transferredBytes": 14060,
+        "startMs": 324,
+        "finishMs": 460.5,
+        "durationMs": 136.5
+      },
+      {
+        "path": "/chunks/timeline-935fbc4f.js",
+        "query": "",
+        "bodyBytes": 6015,
+        "transferredBytes": 6315,
+        "startMs": 2275,
+        "finishMs": 2377.9,
+        "durationMs": 102.9
+      },
+      {
+        "path": "/chunks/review-12a9ba92.js",
+        "query": "",
+        "bodyBytes": 4395,
+        "transferredBytes": 4695,
+        "startMs": 2856,
+        "finishMs": 2956.6,
+        "durationMs": 100.6
+      }
+    ],
+    "apiRequests": [
+      {
+        "path": "/api/case",
+        "query": "?id=LX-017",
+        "bodyBytes": 637,
+        "transferredBytes": 937,
+        "startMs": 186.6,
+        "finishMs": 237,
+        "durationMs": 50.4
+      },
+      {
+        "path": "/api/notices",
+        "query": "?offset=0&limit=12",
+        "bodyBytes": 1676,
+        "transferredBytes": 1976,
+        "startMs": 186.7,
+        "finishMs": 250.3,
+        "durationMs": 63.6
+      },
+      {
+        "path": "/api/case",
+        "query": "?id=LX-017",
+        "bodyBytes": 637,
+        "transferredBytes": 937,
+        "startMs": 324,
+        "finishMs": 380.8,
+        "durationMs": 56.8
+      },
+      {
+        "path": "/api/notices",
+        "query": "?offset=0&limit=12",
+        "bodyBytes": 1676,
+        "transferredBytes": 1976,
+        "startMs": 324.1,
+        "finishMs": 400.7,
+        "durationMs": 76.6
+      },
+      {
+        "path": "/api/reprice",
+        "query": "?id=LX-017",
+        "bodyBytes": 4434,
+        "transferredBytes": 4734,
+        "startMs": 462.6,
+        "finishMs": 536.5,
+        "durationMs": 73.9
+      },
+      {
+        "path": "/api/reprice",
+        "query": "?id=LX-017",
+        "bodyBytes": 325,
+        "transferredBytes": 625,
+        "startMs": 674.9,
+        "finishMs": 736.7,
+        "durationMs": 61.8
+      },
+      {
+        "path": "/api/case",
+        "query": "?id=LX-017",
+        "bodyBytes": 681,
+        "transferredBytes": 981,
+        "startMs": 740,
+        "finishMs": 789.5,
+        "durationMs": 49.5
+      },
+      {
+        "path": "/api/notices",
+        "query": "?offset=0&limit=12",
+        "bodyBytes": 1676,
+        "transferredBytes": 1976,
+        "startMs": 740,
+        "finishMs": 803,
+        "durationMs": 63
+      },
+      {
+        "path": "/api/reprice",
+        "query": "?id=LX-017",
+        "bodyBytes": 5801,
+        "transferredBytes": 6101,
+        "startMs": 791.5,
+        "finishMs": 862.9,
+        "durationMs": 71.4
+      },
+      {
+        "path": "/api/ack",
+        "query": "?id=LX-017",
+        "bodyBytes": 179,
+        "transferredBytes": 479,
+        "startMs": 1023.9,
+        "finishMs": 1082.6,
+        "durationMs": 58.7
+      },
+      {
+        "path": "/api/case",
+        "query": "?id=LX-017",
+        "bodyBytes": 681,
+        "transferredBytes": 981,
+        "startMs": 1085.7,
+        "finishMs": 1137.7,
+        "durationMs": 52
+      },
+      {
+        "path": "/api/notices",
+        "query": "?offset=0&limit=12",
+        "bodyBytes": 1676,
+        "transferredBytes": 1976,
+        "startMs": 1085.9,
+        "finishMs": 1150.8,
+        "durationMs": 64.9
+      },
+      {
+        "path": "/api/reprice",
+        "query": "?id=LX-017",
+        "bodyBytes": 6028,
+        "transferredBytes": 6328,
+        "startMs": 1139.6,
+        "finishMs": 1217.6,
+        "durationMs": 78
+      },
+      {
+        "path": "/api/consent",
+        "query": "?id=LX-017",
+        "bodyBytes": 189,
+        "transferredBytes": 489,
+        "startMs": 1322.9,
+        "finishMs": 1382.5,
+        "durationMs": 59.6
+      },
+      {
+        "path": "/api/case",
+        "query": "?id=LX-017",
+        "bodyBytes": 680,
+        "transferredBytes": 980,
+        "startMs": 1385.2,
+        "finishMs": 1436.8,
+        "durationMs": 51.6
+      },
+      {
+        "path": "/api/notices",
+        "query": "?offset=0&limit=12",
+        "bodyBytes": 1676,
+        "transferredBytes": 1976,
+        "startMs": 1385.4,
+        "finishMs": 1450.7,
+        "durationMs": 65.3
+      },
+      {
+        "path": "/api/reprice",
+        "query": "?id=LX-017",
+        "bodyBytes": 6656,
+        "transferredBytes": 6956,
+        "startMs": 1438.9,
+        "finishMs": 1519.1,
+        "durationMs": 80.2
+      },
+      {
+        "path": "/api/consent",
+        "query": "?id=LX-017",
+        "bodyBytes": 196,
+        "transferredBytes": 496,
+        "startMs": 1622.9,
+        "finishMs": 1689.4,
+        "durationMs": 66.5
+      },
+      {
+        "path": "/api/case",
+        "query": "?id=LX-017",
+        "bodyBytes": 681,
+        "transferredBytes": 981,
+        "startMs": 1691.7,
+        "finishMs": 1744.4,
+        "durationMs": 52.7
+      },
+      {
+        "path": "/api/notices",
+        "query": "?offset=0&limit=12",
+        "bodyBytes": 1676,
+        "transferredBytes": 1976,
+        "startMs": 1691.7,
+        "finishMs": 1758.7,
+        "durationMs": 67
+      },
+      {
+        "path": "/api/reprice",
+        "query": "?id=LX-017",
+        "bodyBytes": 7334,
+        "transferredBytes": 7634,
+        "startMs": 1745.9,
+        "finishMs": 1832.3,
+        "durationMs": 86.4
+      },
+      {
+        "path": "/api/consent",
+        "query": "?id=LX-017",
+        "bodyBytes": 197,
+        "transferredBytes": 497,
+        "startMs": 1923.6,
+        "finishMs": 1988.8,
+        "durationMs": 65.2
+      },
+      {
+        "path": "/api/case",
+        "query": "?id=LX-017",
+        "bodyBytes": 681,
+        "transferredBytes": 981,
+        "startMs": 1991.6,
+        "finishMs": 2043.8,
+        "durationMs": 52.2
+      },
+      {
+        "path": "/api/notices",
+        "query": "?offset=0&limit=12",
+        "bodyBytes": 1676,
+        "transferredBytes": 1976,
+        "startMs": 1991.7,
+        "finishMs": 2058,
+        "durationMs": 66.3
+      },
+      {
+        "path": "/api/reprice",
+        "query": "?id=LX-017",
+        "bodyBytes": 8277,
+        "transferredBytes": 8577,
+        "startMs": 2046,
+        "finishMs": 2131.2,
+        "durationMs": 85.2
+      },
+      {
+        "path": "/api/case",
+        "query": "?id=LX-017",
+        "bodyBytes": 681,
+        "transferredBytes": 981,
+        "startMs": 2275,
+        "finishMs": 2332.4,
+        "durationMs": 57.4
+      },
+      {
+        "path": "/api/notices",
+        "query": "?offset=0&limit=12",
+        "bodyBytes": 1676,
+        "transferredBytes": 1976,
+        "startMs": 2275.7,
+        "finishMs": 2350.5,
+        "durationMs": 74.8
+      },
+      {
+        "path": "/api/timeline",
+        "query": "?id=LX-017",
+        "bodyBytes": 6058,
+        "transferredBytes": 6358,
+        "startMs": 2379.8,
+        "finishMs": 2460.4,
+        "durationMs": 80.6
+      },
+      {
+        "path": "/api/case",
+        "query": "?id=LX-017",
+        "bodyBytes": 681,
+        "transferredBytes": 981,
+        "startMs": 2639.4,
+        "finishMs": 2691.2,
+        "durationMs": 51.8
+      },
+      {
+        "path": "/api/notices",
+        "query": "?offset=0&limit=12",
+        "bodyBytes": 1676,
+        "transferredBytes": 1976,
+        "startMs": 2639.5,
+        "finishMs": 2705.2,
+        "durationMs": 65.7
+      },
+      {
+        "path": "/api/reprice",
+        "query": "?id=LX-017",
+        "bodyBytes": 8277,
+        "transferredBytes": 8577,
+        "startMs": 2693,
+        "finishMs": 2780.6,
+        "durationMs": 87.6
+      },
+      {
+        "path": "/api/case",
+        "query": "?id=LX-017",
+        "bodyBytes": 681,
+        "transferredBytes": 981,
+        "startMs": 2855.6,
+        "finishMs": 2918.8,
+        "durationMs": 63.2
+      },
+      {
+        "path": "/api/notices",
+        "query": "?offset=0&limit=12",
+        "bodyBytes": 1676,
+        "transferredBytes": 1976,
+        "startMs": 2856,
+        "finishMs": 2936.8,
+        "durationMs": 80.8
+      },
+      {
+        "path": "/api/settlement",
+        "query": "?id=LX-017",
+        "bodyBytes": 5599,
+        "transferredBytes": 5899,
+        "startMs": 2958.5,
+        "finishMs": 3031.7,
+        "durationMs": 73.2
+      },
+      {
+        "path": "/api/settle",
+        "query": "?id=LX-017",
+        "bodyBytes": 5786,
+        "transferredBytes": 6086,
+        "startMs": 3089.5,
+        "finishMs": 3160.9,
+        "durationMs": 71.4
+      },
+      {
+        "path": "/api/case",
+        "query": "?id=LX-017",
+        "bodyBytes": 749,
+        "transferredBytes": 1049,
+        "startMs": 3162,
+        "finishMs": 3217.3,
+        "durationMs": 55.3
+      },
+      {
+        "path": "/api/notices",
+        "query": "?offset=0&limit=12",
+        "bodyBytes": 1676,
+        "transferredBytes": 1976,
+        "startMs": 3162.8,
+        "finishMs": 3231.3,
+        "durationMs": 68.5
+      },
+      {
+        "path": "/api/settlement",
+        "query": "?id=LX-017",
+        "bodyBytes": 5599,
+        "transferredBytes": 5899,
+        "startMs": 3219,
+        "finishMs": 3290.3,
+        "durationMs": 71.3
+      },
+      {
+        "path": "/api/statement",
+        "query": "?id=LX-017&number=1",
+        "bodyBytes": 4624,
+        "transferredBytes": 4924,
+        "startMs": 3371.6,
+        "finishMs": 3442.7,
+        "durationMs": 71.1
+      },
+      {
+        "path": "/api/statement",
+        "query": "?id=LX-017&number=2",
+        "bodyBytes": 5715,
+        "transferredBytes": 6015,
+        "startMs": 3487.6,
+        "finishMs": 3559.4,
+        "durationMs": 71.8
+      },
+      {
+        "path": "/api/compare",
+        "query": "?id=LX-017&from=1&to=2",
+        "bodyBytes": 494,
+        "transferredBytes": 794,
+        "startMs": 3610,
+        "finishMs": 3659.5,
+        "durationMs": 49.5
+      }
+    ],
+    "marks": [
+      [
+        "notice:ready",
+        239
+      ],
+      [
+        "notice:ready",
+        462
+      ],
+      [
+        "reprice:ready",
+        539.6000000089407
+      ],
+      [
+        "notice:ready",
+        791
+      ],
+      [
+        "reprice:ready",
+        866.9000000059605
+      ],
+      [
+        "notice:ready",
+        1139.5
+      ],
+      [
+        "reprice:ready",
+        1220.2000000029802
+      ],
+      [
+        "notice:ready",
+        1438.5
+      ],
+      [
+        "reprice:ready",
+        1522.2000000029802
+      ],
+      [
+        "notice:ready",
+        1745.6000000089407
+      ],
+      [
+        "reprice:ready",
+        1835.4000000059605
+      ],
+      [
+        "notice:ready",
+        2045.2999999970198
+      ],
+      [
+        "reprice:ready",
+        2135
+      ],
+      [
+        "notice:ready",
+        2378.7000000029802
+      ],
+      [
+        "trace:ready",
+        2484.7999999970198
+      ],
+      [
+        "notice:ready",
+        2692.7999999970198
+      ],
+      [
+        "reprice:ready",
+        2783.6000000089407
+      ],
+      [
+        "notice:ready",
+        2957.2000000029802
+      ],
+      [
+        "bill:ready",
+        3033.7999999970198
+      ],
+      [
+        "notice:ready",
+        3218.6000000089407
+      ],
+      [
+        "bill:ready",
+        3292.6000000089407
+      ]
+    ],
+    "counters": {
+      "LayoutDuration": 0.150744,
+      "ScriptDuration": 0.026271,
+      "TaskDuration": 0.678182,
+      "JSHeapUsedSize": 3046736
+    }
+  }
+}

@@ -1,0 +1,722 @@
+{
+  "mode": "split",
+  "browser": "141.0.7390.37",
+  "small": true,
+  "initial": {
+    "scripts": {
+      "count": 1,
+      "body": 9741,
+      "transferred": 10041,
+      "rows": [
+        {
+          "path": "/chunks/shell-d68f5d85.js",
+          "name": "",
+          "bytes": 9741,
+          "transferred": 10041,
+          "start": 67.5,
+          "finish": 186.9
+        }
+      ]
+    },
+    "service": {
+      "count": 2,
+      "body": 2313,
+      "transferred": 2913,
+      "rows": [
+        {
+          "path": "/api/case",
+          "name": "?id=LX-017",
+          "bytes": 637,
+          "transferred": 937,
+          "start": 195.3,
+          "finish": 250.2
+        },
+        {
+          "path": "/api/notices",
+          "name": "?offset=0&limit=12",
+          "bytes": 1676,
+          "transferred": 1976,
+          "start": 195.9,
+          "finish": 263.7
+        }
+      ]
+    }
+  },
+  "all": {
+    "scripts": {
+      "count": 4,
+      "body": 33911,
+      "transferred": 35111,
+      "rows": [
+        {
+          "path": "/chunks/shell-d68f5d85.js",
+          "name": "",
+          "bytes": 9741,
+          "transferred": 10041,
+          "start": 67.5,
+          "finish": 186.9
+        },
+        {
+          "path": "/chunks/reprice-87420080.js",
+          "name": "",
+          "bytes": 13760,
+          "transferred": 14060,
+          "start": 341.4,
+          "finish": 473.8
+        },
+        {
+          "path": "/chunks/timeline-935fbc4f.js",
+          "name": "",
+          "bytes": 6015,
+          "transferred": 6315,
+          "start": 2285.8,
+          "finish": 2389.8
+        },
+        {
+          "path": "/chunks/review-12a9ba92.js",
+          "name": "",
+          "bytes": 4395,
+          "transferred": 4695,
+          "start": 2870.1,
+          "finish": 2968.7
+        }
+      ]
+    },
+    "service": {
+      "count": 41,
+      "body": 107674,
+      "transferred": 119974,
+      "rows": [
+        {
+          "path": "/api/case",
+          "name": "?id=LX-017",
+          "bytes": 637,
+          "transferred": 937,
+          "start": 195.3,
+          "finish": 250.2
+        },
+        {
+          "path": "/api/notices",
+          "name": "?offset=0&limit=12",
+          "bytes": 1676,
+          "transferred": 1976,
+          "start": 195.9,
+          "finish": 263.7
+        },
+        {
+          "path": "/api/case",
+          "name": "?id=LX-017",
+          "bytes": 637,
+          "transferred": 937,
+          "start": 340.6,
+          "finish": 393.5
+        },
+        {
+          "path": "/api/notices",
+          "name": "?offset=0&limit=12",
+          "bytes": 1676,
+          "transferred": 1976,
+          "start": 341.5,
+          "finish": 413.1
+        },
+        {
+          "path": "/api/reprice",
+          "name": "?id=LX-017",
+          "bytes": 4434,
+          "transferred": 4734,
+          "start": 476,
+          "finish": 549.4
+        },
+        {
+          "path": "/api/reprice",
+          "name": "?id=LX-017",
+          "bytes": 325,
+          "transferred": 625,
+          "start": 706.3,
+          "finish": 767.8
+        },
+        {
+          "path": "/api/case",
+          "name": "?id=LX-017",
+          "bytes": 681,
+          "transferred": 981,
+          "start": 769.7,
+          "finish": 823
+        },
+        {
+          "path": "/api/notices",
+          "name": "?offset=0&limit=12",
+          "bytes": 1676,
+          "transferred": 1976,
+          "start": 770.4,
+          "finish": 836.9
+        },
+        {
+          "path": "/api/reprice",
+          "name": "?id=LX-017",
+          "bytes": 5801,
+          "transferred": 6101,
+          "start": 825.2,
+          "finish": 896.4
+        },
+        {
+          "path": "/api/ack",
+          "name": "?id=LX-017",
+          "bytes": 179,
+          "transferred": 479,
+          "start": 1038.1,
+          "finish": 1101.7
+        },
+        {
+          "path": "/api/case",
+          "name": "?id=LX-017",
+          "bytes": 681,
+          "transferred": 981,
+          "start": 1104.8,
+          "finish": 1156.2
+        },
+        {
+          "path": "/api/notices",
+          "name": "?offset=0&limit=12",
+          "bytes": 1676,
+          "transferred": 1976,
+          "start": 1104.9,
+          "finish": 1171.3
+        },
+        {
+          "path": "/api/reprice",
+          "name": "?id=LX-017",
+          "bytes": 6028,
+          "transferred": 6328,
+          "start": 1158.2,
+          "finish": 1238
+        },
+        {
+          "path": "/api/consent",
+          "name": "?id=LX-017",
+          "bytes": 189,
+          "transferred": 489,
+          "start": 1336.1,
+          "finish": 1403
+        },
+        {
+          "path": "/api/case",
+          "name": "?id=LX-017",
+          "bytes": 680,
+          "transferred": 980,
+          "start": 1405.6,
+          "finish": 1464.5
+        },
+        {
+          "path": "/api/notices",
+          "name": "?offset=0&limit=12",
+          "bytes": 1676,
+          "transferred": 1976,
+          "start": 1405.6,
+          "finish": 1478
+        },
+        {
+          "path": "/api/reprice",
+          "name": "?id=LX-017",
+          "bytes": 6656,
+          "transferred": 6956,
+          "start": 1466.2,
+          "finish": 1544
+        },
+        {
+          "path": "/api/consent",
+          "name": "?id=LX-017",
+          "bytes": 196,
+          "transferred": 496,
+          "start": 1635.5,
+          "finish": 1695.9
+        },
+        {
+          "path": "/api/case",
+          "name": "?id=LX-017",
+          "bytes": 681,
+          "transferred": 981,
+          "start": 1698.2,
+          "finish": 1749.7
+        },
+        {
+          "path": "/api/notices",
+          "name": "?offset=0&limit=12",
+          "bytes": 1676,
+          "transferred": 1976,
+          "start": 1698.8,
+          "finish": 1764
+        },
+        {
+          "path": "/api/reprice",
+          "name": "?id=LX-017",
+          "bytes": 7334,
+          "transferred": 7634,
+          "start": 1751.7,
+          "finish": 1843.9
+        },
+        {
+          "path": "/api/consent",
+          "name": "?id=LX-017",
+          "bytes": 197,
+          "transferred": 497,
+          "start": 1934.3,
+          "finish": 2002.9
+        },
+        {
+          "path": "/api/case",
+          "name": "?id=LX-017",
+          "bytes": 681,
+          "transferred": 981,
+          "start": 2005.7,
+          "finish": 2063.9
+        },
+        {
+          "path": "/api/notices",
+          "name": "?offset=0&limit=12",
+          "bytes": 1676,
+          "transferred": 1976,
+          "start": 2006.1,
+          "finish": 2078.1
+        },
+        {
+          "path": "/api/reprice",
+          "name": "?id=LX-017",
+          "bytes": 8277,
+          "transferred": 8577,
+          "start": 2066.1,
+          "finish": 2150.8
+        },
+        {
+          "path": "/api/case",
+          "name": "?id=LX-017",
+          "bytes": 681,
+          "transferred": 981,
+          "start": 2285.7,
+          "finish": 2343.6
+        },
+        {
+          "path": "/api/notices",
+          "name": "?offset=0&limit=12",
+          "bytes": 1676,
+          "transferred": 1976,
+          "start": 2286.2,
+          "finish": 2365.1
+        },
+        {
+          "path": "/api/timeline",
+          "name": "?id=LX-017",
+          "bytes": 6058,
+          "transferred": 6358,
+          "start": 2392.2,
+          "finish": 2478.6
+        },
+        {
+          "path": "/api/case",
+          "name": "?id=LX-017",
+          "bytes": 681,
+          "transferred": 981,
+          "start": 2651.8,
+          "finish": 2704.3
+        },
+        {
+          "path": "/api/notices",
+          "name": "?offset=0&limit=12",
+          "bytes": 1676,
+          "transferred": 1976,
+          "start": 2652,
+          "finish": 2718.1
+        },
+        {
+          "path": "/api/reprice",
+          "name": "?id=LX-017",
+          "bytes": 8277,
+          "transferred": 8577,
+          "start": 2706.1,
+          "finish": 2792.2
+        },
+        {
+          "path": "/api/case",
+          "name": "?id=LX-017",
+          "bytes": 681,
+          "transferred": 981,
+          "start": 2870,
+          "finish": 2929.1
+        },
+        {
+          "path": "/api/notices",
+          "name": "?offset=0&limit=12",
+          "bytes": 1676,
+          "transferred": 1976,
+          "start": 2870.2,
+          "finish": 2950.1
+        },
+        {
+          "path": "/api/settlement",
+          "name": "?id=LX-017",
+          "bytes": 5599,
+          "transferred": 5899,
+          "start": 2972.8,
+          "finish": 3044.5
+        },
+        {
+          "path": "/api/settle",
+          "name": "?id=LX-017",
+          "bytes": 5786,
+          "transferred": 6086,
+          "start": 3102.7,
+          "finish": 3196.1
+        },
+        {
+          "path": "/api/case",
+          "name": "?id=LX-017",
+          "bytes": 749,
+          "transferred": 1049,
+          "start": 3198.9,
+          "finish": 3250.1
+        },
+        {
+          "path": "/api/notices",
+          "name": "?offset=0&limit=12",
+          "bytes": 1676,
+          "transferred": 1976,
+          "start": 3199,
+          "finish": 3263.2
+        },
+        {
+          "path": "/api/settlement",
+          "name": "?id=LX-017",
+          "bytes": 5599,
+          "transferred": 5899,
+          "start": 3252.3,
+          "finish": 3324.7
+        },
+        {
+          "path": "/api/statement",
+          "name": "?id=LX-017&number=1",
+          "bytes": 4624,
+          "transferred": 4924,
+          "start": 3400.7,
+          "finish": 3473.8
+        },
+        {
+          "path": "/api/statement",
+          "name": "?id=LX-017&number=2",
+          "bytes": 5715,
+          "transferred": 6015,
+          "start": 3535.1,
+          "finish": 3609.7
+        },
+        {
+          "path": "/api/compare",
+          "name": "?id=LX-017&from=1&to=2",
+          "bytes": 494,
+          "transferred": 794,
+          "start": 3654.2,
+          "finish": 3706.9
+        }
+      ]
+    }
+  },
+  "observed": {
+    "kind": "reprice",
+    "ok": true,
+    "gapText": "后半段缺口：3 个时段合计 180 kW —— 13:00 目标 180、有效承诺 120、缺 60；13:15 目标 180、有效承诺 120、缺 60；13:30 目标 180、有效承诺 120、缺 60。不同意站点解除的后段不再计入覆盖。",
+    "basisText": "分段口径：旧价 9 行 · 新价 6 行（东湾站 · 周敏、南区轧制站 · 陈岚 接受） · 解除 3 行（西岸运转站 · 李航 不同意）",
+    "currentNet": 25716,
+    "oldHead": "结算第 1 版 · 73.53 元 · 示例正式结算",
+    "newHead": "结算第 2 版 · 64.29 元 · 分段改价并逐站确认后的真实回执复核",
+    "oldOnlyOldPrice": true,
+    "compareSnippet": "站点\t原凭据\t对照凭据\t当前净额\n东湾整流站\tM-1-EAST\tM-1-EAST\t26.61 元\n南区轧制站\tM-1-ROLL\tM-1-ROLL\t26.61 元\n西岸运转站\tM-1-WEST\tM-1-WEST\t11.07 元",
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/api/case",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/notices",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/reprice",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/reprice",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/case",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/notices",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/reprice",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/ack",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/case",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/notices",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/reprice",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/consent",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/case",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/notices",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/reprice",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/consent",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/case",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/notices",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/reprice",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/consent",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/case",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/notices",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/reprice",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/case",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/notices",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/timeline",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/case",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/notices",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/reprice",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/case",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/notices",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/settlement",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/settle",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/api/case",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/notices",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/settlement",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/statement",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/statement",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/api/compare",
+        "status": 200
+      }
+    ]
+  },
+  "marks": [
+    [
+      "notice:ready",
+      252.90000000596046
+    ],
+    [
+      "notice:ready",
+      475.6000000089407
+    ],
+    [
+      "reprice:ready",
+      554.9000000059605
+    ],
+    [
+      "notice:ready",
+      824.6000000089407
+    ],
+    [
+      "reprice:ready",
+      901.8000000119209
+    ],
+    [
+      "notice:ready",
+      1157.7000000029802
+    ],
+    [
+      "reprice:ready",
+      1240.800000011921
+    ],
+    [
+      "notice:ready",
+      1465.800000011921
+    ],
+    [
+      "reprice:ready",
+      1547.2000000029802
+    ],
+    [
+      "notice:ready",
+      1751.1000000089407
+    ],
+    [
+      "reprice:ready",
+      1847.5
+    ],
+    [
+      "notice:ready",
+      2065.6000000089407
+    ],
+    [
+      "reprice:ready",
+      2154.7000000029802
+    ],
+    [
+      "notice:ready",
+      2390.9000000059605
+    ],
+    [
+      "trace:ready",
+      2505.1000000089407
+    ],
+    [
+      "notice:ready",
+      2706.1000000089407
+    ],
+    [
+      "reprice:ready",
+      2795.4000000059605
+    ],
+    [
+      "notice:ready",
+      2970.7000000029802
+    ],
+    [
+      "bill:ready",
+      3049.2000000029802
+    ],
+    [
+      "notice:ready",
+      3251.5
+    ],
+    [
+      "bill:ready",
+      3327.5
+    ]
+  ],
+  "layoutShift": 0.15606339834442864,
+  "counters": {
+    "LayoutDuration": 0.175161,
+    "ScriptDuration": 0.034137,
+    "TaskDuration": 0.806814,
+    "JSHeapUsedSize": 3046436
+  }
+}

@@ -3,9 +3,10 @@ import { requireFact, integer, word } from './contract.js';
 import { schedule } from './capacity.js';
 import { acceptMeter } from './delivery.js';
 import { debtOf, postSettlement } from './settlement.js';
+import { publishReprice, recordConsent, recordAck } from './reprice.js';
 
 export function freshCase(id) {
-  return { id, sequence: 0, draft: null, dispatch: null, meters: {}, statements: [] };
+  return { id, sequence: 0, draft: null, dispatch: null, meters: {}, statements: [], reprice: null, acks: {} };
 }
 
 export function evaluate(notice, file, value) {
@@ -59,14 +60,24 @@ export const actions = Object.freeze({
   dispatch: activate,
   meter: takeMeter,
   settle: (file, _notice, payload, at) => postSettlement(file, payload, at),
+  reprice: publishReprice,
+  consent: recordConsent,
+  ack: recordAck,
 });
 
 export function summary(file) {
   const debt = debtOf(file);
+  const reprice = file.reprice ? {
+    number: file.reprice.number,
+    cut: file.reprice.cut,
+    stations: file.dispatch?.plan.stations.length ?? 0,
+    confirmed: Object.keys(file.reprice.consents).length,
+  } : null;
   return {
     id: file.id, sequence: file.sequence, draft: file.draft?.version ?? null,
     dispatch: file.dispatch?.version ?? null,
     statements: file.statements.map(({ number, at, net, basis }) => ({ number, at, net, basis })),
+    reprice, acks: Object.keys(file.acks ?? {}).length,
     ...debt,
   };
 }

@@ -1,19 +1,33 @@
 import { createHash } from 'node:crypto';
 import { integer, requireFact, total, word } from './contract.js';
 import { delivered } from './delivery.js';
+import { termsForStation } from './reprice.js';
 
 export function previewSettlement(file) {
   const dispatch = file.dispatch;
   requireFact(dispatch, 'not-sent', '发出调度后才能核算', 409);
   const entries = delivered(dispatch, file.meters);
   const missing = entries.filter(entry => entry.source === null).map(entry => entry.site);
+  const termsBySite = new Map(entries.map(entry => [entry.site, termsForStation(file, entry.site)]));
   const lines = entries.flatMap(entry => entry.rows.map((row, offset) => {
-    const rate = dispatch.plan.slots[offset].rate;
+    const term = termsBySite.get(entry.site)[offset];
+    const commitment = term.commitment;
+    // 认可量按该时段当前有效的合成承诺封顶：改价接受段沿用原承诺，
+    // 解除段承诺为 0，未确认段仍按原调度承诺与旧价。
+    const eligible = row.eligible === null ? null : Math.min(commitment, row.response);
+    const missed = eligible === null ? null : commitment - eligible;
     return {
       site: entry.site, source: entry.source, revision: entry.revision,
-      ...row, rate,
-      rewardQuarters: row.eligible === null ? null : row.eligible * rate,
-      penaltyQuarters: row.missed === null ? null : row.missed * rate,
+      ...row,
+      promised: row.promised,
+      commitment,
+      eligible,
+      missed,
+      rate: term.rate,
+      priceBasis: term.basis,
+      consent: term.consent,
+      rewardQuarters: eligible === null ? null : eligible * term.rate,
+      penaltyQuarters: missed === null ? null : missed * term.rate,
     };
   }));
   const reward = total(lines.map(line => line.rewardQuarters ?? 0));
@@ -32,15 +46,25 @@ export function stateOf(file) {
   return file.dispatch ? 'dispatched' : 'draft';
 }
 
+function basisSignature(lines) {
+  return lines.map(line => [
+    line.slot, line.site, line.revision, line.source ?? '-',
+    line.commitment, line.rate, line.priceBasis,
+    line.consent?.decision ?? '-', line.consent?.by ?? '-',
+  ].join(':')).join('|');
+}
+
 export function debtOf(file) {
   if (!file.dispatch) return { changed: false, missing: [], number: 0 };
   const preview = previewSettlement(file);
   const latest = file.statements.at(-1);
-  const seen = latest?.lines.filter(line => line.slot === file.dispatch.start);
+  if (!latest) return { changed: false, missing: preview.missing, number: preview.number };
+  const seen = latest.lines.filter(line => line.slot === file.dispatch.start);
   const current = preview.lines.filter(line => line.slot === file.dispatch.start);
-  const changed = !!latest && current.some((line, index) =>
-    line.revision !== seen[index].revision || line.source !== seen[index].source);
-  return { changed, missing: preview.missing, number: preview.number };
+  const meterChanged = current.some((line, index) =>
+    line.revision !== seen[index]?.revision || line.source !== seen[index]?.source);
+  const basisChanged = basisSignature(latest.lines) !== basisSignature(preview.lines);
+  return { changed: meterChanged || basisChanged, missing: preview.missing, number: preview.number };
 }
 
 export function postSettlement(file, input, at) {

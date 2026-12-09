@@ -10,10 +10,10 @@ test('拆包与整包都生成可加载入口，指纹目录与输出吻合', as
   t.after(() => rm(root, { recursive: true, force: true }));
   const path = join(root, 'production');
   const split = await assemble('split', path);
-  assert.equal(split.chunks.length, 5);
+  assert.equal(split.chunks.length, 6);
   assert.equal(split.chunks.filter(chunk => chunk.entry).length, 1);
   const entry = split.chunks.find(chunk => chunk.entry);
-  assert.equal(entry.loads.length, 4);
+  assert.equal(entry.loads.length, 5);
   for (const chunk of split.chunks) {
     const bytes = await readFile(join(path, chunk.route));
     assert.equal(bytes.length, chunk.liveBytes);

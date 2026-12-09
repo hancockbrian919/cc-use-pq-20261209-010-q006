@@ -18,12 +18,24 @@ export function timelineView(id, file) {
   const notice = findNotice(id);
   const dispatch = file.dispatch;
   const reports = dispatch ? delivered(dispatch, file.meters) : [];
+  const amendment = file.reprice ?? null;
+  const overlayRates = {};
+  if (amendment) {
+    amendment.rates.forEach((rate, offset) => { overlayRates[amendment.cut + offset] = rate; });
+  }
   return {
     id, revision: notice.revision, stage: stateOf(file),
     start: notice.start, end: notice.end,
     target: notice.target,
     series: notice.marks,
     reports,
+    reprice: amendment ? {
+      number: amendment.number,
+      cut: amendment.cut,
+      rates: overlayRates,
+      consents: Object.fromEntries(Object.entries(amendment.consents)
+        .map(([site, consent]) => [site, { decision: consent.decision, by: consent.by }])),
+    } : null,
   };
 }
 

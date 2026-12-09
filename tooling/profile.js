@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
 import { browserRun } from './observe.js';
-import { complete, graph, openTab } from './browser.js';
-import { example } from './sample.js';
+import { complete, graph, openTab, checkJourney, repriceJourney } from './browser.js';
+import { example, repriceSeed } from './sample.js';
 
 async function shortlist(page) {
   const scope = page.locator('#filter');
@@ -23,13 +23,15 @@ const situations = Object.freeze({
   complete: { journey: complete },
   chart: { journey: graph, seed: example },
   shortlist: { journey: shortlist, seed: register => example(register, { missing: true }) },
+  check: { journey: checkJourney },
+  reprice: { journey: repriceJourney, seed: repriceSeed },
 });
 
 async function main(args) {
   const [mode, device, situation, output] = args;
   if (!['split', 'inline'].includes(mode) || !['desktop', 'narrow'].includes(device) ||
       !Object.hasOwn(situations, situation) || args.length > 4) {
-    throw new Error('用法：node tooling/profile.js split|inline desktop|narrow complete|chart|shortlist [新文件]');
+    throw new Error('用法：node tooling/profile.js split|inline desktop|narrow complete|chart|shortlist|check|reprice [新文件]');
   }
   const result = await browserRun({ mode, small: device === 'narrow', ...situations[situation] });
   const payload = JSON.stringify(result, null, 2) + '\n';

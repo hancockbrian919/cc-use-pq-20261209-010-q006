@@ -1,11 +1,34 @@
 import { button, cash, choices, disclosure, el, field, number, paragraph, table, tasks, time } from './elements.js';
 
+function basisCell(row) {
+  const who = row.consent?.by ? ' · ' + row.consent.by : '';
+  if (row.priceBasis === 'new') return '新价 ' + row.rate + ' 分/kWh · 已同意' + who;
+  if (row.priceBasis === 'released') return '后段解除 · ' + who.replace(' · ', '');
+  return '旧价 ' + row.rate + ' 分/kWh';
+}
+
 function lineTable(data, plants, label) {
-  return table(['站点', '时段', '实测凭据', '认可 kW', '缺额 kW', '收益', '扣减'], data.map(row => [
-    plants[row.site].title, time(row.slot), row.source ?? '待回执', number(row.eligible),
+  return table(['站点', '时段', '费率口径', '实测凭据', '认可 kW', '缺额 kW', '收益', '扣减'], data.map(row => [
+    plants[row.site].title, time(row.slot), basisCell(row), row.source ?? '待回执', number(row.eligible),
     number(row.missed), row.rewardQuarters === null ? '—' : cash(row.rewardQuarters),
     row.penaltyQuarters === null ? '—' : cash(row.penaltyQuarters),
   ]), label);
+}
+
+function basisSummary(estimate) {
+  const counts = { old: 0, new: 0, released: 0 };
+  const accepted = new Set();
+  const declined = new Set();
+  for (const line of estimate.lines) {
+    const basis = line.priceBasis ?? 'old';
+    counts[basis] = (counts[basis] ?? 0) + 1;
+    if (basis === 'new' && line.consent?.by) accepted.add(line.consent.by);
+    if (basis === 'released' && line.consent?.by) declined.add(line.consent.by);
+  }
+  let text = '分段口径：旧价 ' + counts.old + ' 行';
+  if (counts.new) text += ' · 新价 ' + counts.new + ' 行（' + [...accepted].join('、') + ' 接受）';
+  if (counts.released) text += ' · 解除 ' + counts.released + ' 行（' + [...declined].join('、') + ' 不同意）';
+  return paragraph(text, { 'data-basis-summary': '' });
 }
 
 async function archived(path, read, args, view, report, produce) {
@@ -23,7 +46,7 @@ export async function render({ notice, progress, read, write, report }) {
   const estimate = await read('settlement');
   const balance = paragraph('当前估算 ' + cash(estimate.net) + ' · 收益 ' + cash(estimate.reward) +
     ' · 扣减 ' + cash(estimate.penalty), { 'data-net': estimate.net });
-  const content = [title, balance];
+  const content = [title, balance, basisSummary(estimate)];
   if (estimate.missing.length) {
     content.push(paragraph('待回执：' + estimate.missing.map(site => notice.plants[site].title).join('、'),
       { 'data-missing': estimate.missing.length }));

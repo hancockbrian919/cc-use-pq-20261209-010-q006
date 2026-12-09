@@ -28,3 +28,9 @@ export function example(register, { id = firstNotice, missing = false, settled =
     });
   }
 }
+
+// 窄屏实测改价流程的种子：LX-017 已发出调度、三站回执齐全并确认过第 1 版旧价结算，
+// 浏览器随后在同一笔调度上公布后段改价并逐站确认、复算第 2 版。
+export function repriceSeed(register) {
+  return example(register, { id: firstNotice, missing: false, settled: true });
+}

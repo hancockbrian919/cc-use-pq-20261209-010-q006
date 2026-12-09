@@ -1,0 +1,166 @@
+{
+  "mode": "split",
+  "browser": "141.0.7390.37",
+  "small": true,
+  "initial": {
+    "scripts": {
+      "count": 1,
+      "body": 9455,
+      "transferred": 9755,
+      "rows": [
+        {
+          "path": "/chunks/shell-6207bd7a.js",
+          "name": "",
+          "bytes": 9455,
+          "transferred": 9755,
+          "start": 63.5,
+          "finish": 173.9
+        }
+      ]
+    },
+    "service": {
+      "count": 2,
+      "body": 2229,
+      "transferred": 2829,
+      "rows": [
+        {
+          "path": "/api/case",
+          "name": "?id=LX-017",
+          "bytes": 553,
+          "transferred": 853,
+          "start": 178.6,
+          "finish": 236.1
+        },
+        {
+          "path": "/api/notices",
+          "name": "?offset=0&limit=12",
+          "bytes": 1676,
+          "transferred": 1976,
+          "start": 179.2,
+          "finish": 250
+        }
+      ]
+    }
+  },
+  "all": {
+    "scripts": {
+      "count": 2,
+      "body": 12691,
+      "transferred": 13291,
+      "rows": [
+        {
+          "path": "/chunks/shell-6207bd7a.js",
+          "name": "",
+          "bytes": 9455,
+          "transferred": 9755,
+          "start": 63.5,
+          "finish": 173.9
+        },
+        {
+          "path": "/chunks/review-bb64de96.js",
+          "name": "",
+          "bytes": 3236,
+          "transferred": 3536,
+          "start": 498,
+          "finish": 575.4
+        }
+      ]
+    },
+    "service": {
+      "count": 8,
+      "body": 6836,
+      "transferred": 8636,
+      "rows": [
+        {
+          "path": "/api/case",
+          "name": "?id=LX-017",
+          "bytes": 553,
+          "transferred": 853,
+          "start": 178.6,
+          "finish": 236.1
+        },
+        {
+          "path": "/api/notices",
+          "name": "?offset=0&limit=12",
+          "bytes": 1676,
+          "transferred": 1976,
+          "start": 179.2,
+          "finish": 250
+        },
+        {
+          "path": "/api/notices",
+          "name": "?q=LX-017&offset=0&limit=12",
+          "bytes": 184,
+          "transferred": 484,
+          "start": 334.5,
+          "finish": 394.2
+        },
+        {
+          "path": "/api/case",
+          "name": "?id=LX-017",
+          "bytes": 0,
+          "transferred": 0,
+          "start": 459.4,
+          "finish": 504.8
+        },
+        {
+          "path": "/api/notices",
+          "name": "?q=LX-017&offset=0&limit=12",
+          "bytes": 0,
+          "transferred": 0,
+          "start": 459.5,
+          "finish": 505.2
+        },
+        {
+          "path": "/api/case",
+          "name": "?id=LX-017",
+          "bytes": 553,
+          "transferred": 853,
+          "start": 497.3,
+          "finish": 549.3
+        },
+        {
+          "path": "/api/notices",
+          "name": "?q=LX-017&offset=0&limit=12",
+          "bytes": 184,
+          "transferred": 484,
+          "start": 498.4,
+          "finish": 557.2
+        },
+        {
+          "path": "/api/settlement",
+          "name": "?id=LX-017",
+          "bytes": 3686,
+          "transferred": 3986,
+          "start": 577.9,
+          "finish": 644.7
+        }
+      ]
+    }
+  },
+  "observed": {
+    "notice": "交接窗口 LX-017",
+    "note": "待回执：西岸运转站"
+  },
+  "marks": [
+    [
+      "notice:ready",
+      239.5
+    ],
+    [
+      "notice:ready",
+      576.7999999970198
+    ],
+    [
+      "bill:ready",
+      660.7999999970198
+    ]
+  ],
+  "layoutShift": 0.15606339834442864,
+  "counters": {
+    "LayoutDuration": 0.038853,
+    "ScriptDuration": 0.010941,
+    "TaskDuration": 0.186177,
+    "JSHeapUsedSize": 2685980
+  }
+}

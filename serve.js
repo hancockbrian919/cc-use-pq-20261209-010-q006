@@ -8,6 +8,7 @@ import { detail, directory, findNotice, firstNotice } from './operating/notices.
 import { evaluate, summary, actions } from './operating/dispatch.js';
 import { selectStatement, previewSettlement, compareStatements } from './operating/settlement.js';
 import { capacityView, meterView, timelineView } from './operating/views.js';
+import { repriceView } from './operating/reprice.js';
 
 const home = fileURLToPath(new URL('.', import.meta.url));
 const maxPayload = 80 * 1024;
@@ -32,6 +33,7 @@ const reads = {
   }),
   timeline: (register, _query, id) => timelineView(id, register.current(id)),
   meters: (register, _query, id) => meterView(register.current(id)),
+  reprice: (register, _query, id) => repriceView(register.current(id)),
   settlement: (register, _query, id) => previewSettlement(register.current(id)),
   statement: (register, query, id) => selectStatement(register.current(id), scalar(query, 'number', 0)),
   compare: (register, query, id) => compareStatements(register.current(id),
